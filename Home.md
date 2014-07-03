@@ -31,7 +31,7 @@ dockerClient.waitContainerCmd(container.id).exec();
 dockerClient.stopContainerCmd(container.id).exec();
 ```
 
-###### Build container from Dockerfile
+###### Build image from Dockerfile
 ```java
 File baseDir = new File("~/kpelykh/docker/netcat");
 
