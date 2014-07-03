@@ -1,4 +1,7 @@
 ## Example code snippets:
+
+###### Intialize docker client
+
 ```java
 DockerClient dockerClient = new DockerClient("http://localhost:2375");
 ```
@@ -26,4 +29,24 @@ ContainerCreateResponse container =
 dockerClient.startContainerCmd(container.id).exec();
 dockerClient.waitContainerCmd(container.id).exec();
 dockerClient.stopContainerCmd(container.id).exec();
+```
+
+###### Build container from Dockerfile
+```java
+File baseDir = new File("~/kpelykh/docker/netcat");
+
+ClientResponse response = dockerClient.buildImageCmd(baseDir).exec();
+
+StringWriter logwriter = new StringWriter();
+
+try {
+    LineIterator itr = IOUtils.lineIterator(response.getEntityInputStream(), "UTF-8");
+    while (itr.hasNext()) {
+        String line = itr.next();
+        logwriter.write(line);
+        LOG.info(line);
+    }
+} finally {
+    IOUtils.closeQuietly(response.getEntityInputStream());
+}
 ```
