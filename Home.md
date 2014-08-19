@@ -3,7 +3,7 @@
 ###### Intialize docker client
 
 ```java
-DockerClient dockerClient = new DockerClient("http://localhost:2375");
+DockerClient dockerClient = new DockerClientImpl("http://localhost:2375");
 ```
 
 ###### Get Docker info:
@@ -35,18 +35,18 @@ dockerClient.stopContainerCmd(container.id).exec();
 ```java
 File baseDir = new File("~/kpelykh/docker/netcat");
 
-ClientResponse response = dockerClient.buildImageCmd(baseDir).exec();
+InputStream response = dockerClient.buildImageCmd(baseDir).exec();
 
 StringWriter logwriter = new StringWriter();
 
 try {
-    LineIterator itr = IOUtils.lineIterator(response.getEntityInputStream(), "UTF-8");
+    LineIterator itr = IOUtils.lineIterator(response, "UTF-8");
     while (itr.hasNext()) {
         String line = itr.next();
         logwriter.write(line);
         LOG.info(line);
     }
 } finally {
-    IOUtils.closeQuietly(response.getEntityInputStream());
+    IOUtils.closeQuietly(response);
 }
 ```
