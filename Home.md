@@ -1,6 +1,4 @@
-Detailed code examples can be found in the [test cases](https://github.com/docker-java/docker-java/tree/master/src/test/java/com/github/dockerjava/core/command "test cases")
-
-## Example code snippets:
+## Most examples code snippet are taken from the [test cases](https://github.com/docker-java/docker-java/tree/master/src/test/java/com/github/dockerjava/core/command "test cases")
 
 ###### Intialize docker client
 
@@ -24,13 +22,69 @@ System.out.println("Search returned" + dockerSearch.toString());
 ###### Create new Docker container, wait for its start and stop it:
 
 ```java
-ContainerCreateResponse container =
-     dockerClient.createContainerCmd("busybox")
-          .withCmd("touch", "/test")
-                .exec();
+ContainerCreateResponse container = dockerClient.createContainerCmd("busybox")
+   .withCmd("touch", "/test")
+   .exec();
+
 dockerClient.startContainerCmd(container.id).exec();
 dockerClient.waitContainerCmd(container.id).exec();
 dockerClient.stopContainerCmd(container.id).exec();
+```
+
+###### Create new Docker container and start it with mount binded volumes
+
+```java
+Volume volume1 = new Volume("/opt/webapp1");
+Volume volume2 = new Volume("/opt/webapp2");
+
+CreateContainerResponse container = dockerClient.createContainerCmd("busybox")
+   .withVolumes(volume1, volume2)
+   .withCmd("true")
+   .exec();
+
+dockerClient.startContainerCmd(container.getId())
+   .withBinds(new Bind("/src/webapp1", volume1, true), new Bind("/src/webapp2", volume2))
+   .exec();
+```
+
+###### Create new Docker container and start it with exposed ports
+
+```java
+ExposedPort tcp22 = ExposedPort.tcp(22);
+ExposedPort tcp23 = ExposedPort.tcp(23);
+
+CreateContainerResponse container = dockerClient.createContainerCmd("busybox")
+   .withCmd("true")
+   .withExposedPorts(tcp22, tcp23)
+   .exec();
+
+Ports portBindings = new Ports();
+portBindings.bind(tcp22, Ports.Binding(11022));
+portBindings.bind(tcp23, Ports.Binding(11023));
+
+dockerClient.startContainerCmd(container.getId())
+   .withPortBindings(portBindings)
+   .exec();
+```
+
+###### Create two Docker containers and start it with linking
+
+```java
+CreateContainerResponse container1 = dockerClient.createContainerCmd("busybox")
+   .withCmd("sleep", "9999")
+   .withName("container1")
+   .exec();
+
+dockerClient.startContainerCmd(container1.getId()).exec();
+
+CreateContainerResponse container2 = dockerClient.createContainerCmd("busybox")
+   .withCmd("true")
+   .withName("container2")
+   .exec();
+
+dockerClient.startContainerCmd(container2.getId())
+   .withLinks(new Link("container1", "container1Link"))
+   .exec();
 ```
 
 ###### Build image from Dockerfile
