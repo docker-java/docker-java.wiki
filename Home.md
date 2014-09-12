@@ -3,7 +3,7 @@
 ###### Intialize docker client
 
 ```java
-DockerClient dockerClient = new DockerClientImpl("http://localhost:2375");
+DockerClient dockerClient = DockerClientFactory.getInstance("http://localhost:2375");
 ```
 
 ###### Get Docker info:
