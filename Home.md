@@ -87,6 +87,24 @@ dockerClient.startContainerCmd(container2.getId())
    .exec();
 ```
 
+###### Handle events 
+
+```java
+EventCallback eventCallback = new EventCallback() {
+   @Override
+   public void onEvent(Event event) {
+      // this callback method is called on a separate thread
+      System.out.println("event: " + event)
+   }
+}
+
+// start event processing thread
+ExecutorService executorService = dockerClient.eventsCmd(eventCallback).exec()
+...
+// stop event processing thread
+executorService.shutdown();
+```
+
 ###### Build image from Dockerfile
 ```java
 File baseDir = new File("~/kpelykh/docker/netcat");
