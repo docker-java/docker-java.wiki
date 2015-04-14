@@ -26,9 +26,9 @@ ContainerCreateResponse container = dockerClient.createContainerCmd("busybox")
    .withCmd("touch", "/test")
    .exec();
 
-dockerClient.startContainerCmd(container.id).exec();
-dockerClient.waitContainerCmd(container.id).exec();
-dockerClient.stopContainerCmd(container.id).exec();
+dockerClient.startContainerCmd(container.getId()).exec();
+dockerClient.stopContainerCmd(container.getId()).exec();
+dockerClient.waitContainerCmd(container.getId()).exec();
 ```
 
 ###### Create new Docker container and start it with mount binded volumes
