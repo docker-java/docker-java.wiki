@@ -19,7 +19,7 @@ System.out.print(info);
 List<SearchItem> dockerSearch = dockerClient.searchImagesCmd("busybox").exec();
 System.out.println("Search returned" + dockerSearch.toString());
 ```
-###### Create new Docker container, wait for its start and stop it:
+###### Create new Docker container, start and stop it:
 
 ```java
 ContainerCreateResponse container = dockerClient.createContainerCmd("busybox")
