@@ -86,7 +86,39 @@ dockerClient.startContainerCmd(container2.getId())
    .withLinks(new Link("container1", "container1Link"))
    .exec();
 ```
+###### Create two containers with mount binded volumes and inherit its volumes in a third container
 
+```java
+
+CreateContainerResponse container1 = dockerClient
+   .createContainerCmd("busybox")
+   .withCmd("sleep", "9999")
+   .withName("container1")
+   .withBinds(new Bind("/src/webapp1", new Volume("/opt/webapp1")))
+   .exec();
+		
+dockerClient.startContainerCmd(container1.getId()).exec();
+
+CreateContainerResponse container2 = dockerClient
+   .createContainerCmd("busybox")
+   .withCmd("sleep", "9999")
+   .withName("container2")
+   .withBinds(new Bind("/src/webapp2", new Volume("/opt/webapp2")))
+   .exec();
+		
+dockerClient.startContainerCmd(container2.getId()).exec();
+
+// create a third container with all volumes from container1 and container2
+CreateContainerResponse container3 = dockerClient
+   .createContainerCmd("busybox")
+   .withCmd("sleep", "9999")
+   .withName("container3")
+   .withVolumesFrom(new VolumesFrom("container1"), new VolumesFrom("container2"))
+   .exec();
+
+dockerClient.startContainerCmd(container3.getId()).exec();
+
+```
 ###### Handle events 
 
 ```java
