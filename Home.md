@@ -53,19 +53,44 @@ dockerClient.startContainerCmd(container.getId())
 ExposedPort tcp22 = ExposedPort.tcp(22);
 ExposedPort tcp23 = ExposedPort.tcp(23);
 
-CreateContainerResponse container = dockerClient.createContainerCmd("busybox")
-   .withCmd("true")
-   .withExposedPorts(tcp22, tcp23)
-   .exec();
-
 Ports portBindings = new Ports();
 portBindings.bind(tcp22, Ports.Binding(11022));
 portBindings.bind(tcp23, Ports.Binding(11023));
 
-dockerClient.startContainerCmd(container.getId())
+CreateContainerResponse container = dockerClient.createContainerCmd("busybox")
+   .withCmd("true")
+   .withExposedPorts(tcp22, tcp23)
    .withPortBindings(portBindings)
    .exec();
+
+dockerClient.startContainerCmd(container.getId()).exec();
 ```
+
+###### Create new Docker container and start it with auto exposed ports
+
+```java
+ExposedPort tcp22 = ExposedPort.tcp(22);
+ExposedPort tcp23 = ExposedPort.tcp(23);
+
+CreateContainerResponse container = dockerClient.createContainerCmd("busybox")
+   .withCmd("sleep", "9999")
+   .withExposedPorts(tcp22, tcp23)
+   .exec();
+
+Ports portBindings = new Ports();
+portBindings.bind(tcp22, Ports.Binding(null));
+portBindings.bind(tcp23, Ports.Binding(null));
+
+CreateContainerResponse container = dockerClient
+   .createContainerCmd("busybox")
+   .withCmd("sleep", "9999")
+   .withExposedPorts(tcp22, tcp23)
+   .withPortBindings(portBindings)
+   .withPublishAllPorts(true).exec();
+
+dockerClient.startContainerCmd(container.getId()).exec();
+```
+
 
 ###### Create two Docker containers and start it with linking
 
