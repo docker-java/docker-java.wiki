@@ -147,19 +147,18 @@ dockerClient.startContainerCmd(container3.getId()).exec();
 ###### Handle events 
 
 ```java
-EventCallback eventCallback = new EventCallback() {
-   @Override
-   public void onEvent(Event event) {
-      // this callback method is called on a separate thread
-      System.out.println("event: " + event)
-   }
-}
+ResultCallback<Event> callback = new ResultCallbackTemplate<Event>() {
+    @Override
+    public void onNext(Event event) {
+       System.out.println("Event: " + event);
+    }
+};
 
-// start event processing thread
-ExecutorService executorService = dockerClient.eventsCmd(eventCallback).exec()
-...
-// stop event processing thread
-executorService.shutdown();
+dockerClient.eventsCmd(callback).exec();
+        
+Thread.sleep(10000);
+
+callback.close();
 ```
 
 ###### Build image from Dockerfile
