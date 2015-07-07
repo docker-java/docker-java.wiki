@@ -39,11 +39,11 @@ Volume volume2 = new Volume("/opt/webapp2");
 
 CreateContainerResponse container = dockerClient.createContainerCmd("busybox")
    .withVolumes(volume1, volume2)
+   .withBinds(new Bind("/src/webapp1", volume1, true), new Bind("/src/webapp2", volume2))
    .withCmd("true")
    .exec();
 
 dockerClient.startContainerCmd(container.getId())
-   .withBinds(new Bind("/src/webapp1", volume1, true), new Bind("/src/webapp2", volume2))
    .exec();
 ```
 
@@ -105,10 +105,10 @@ dockerClient.startContainerCmd(container1.getId()).exec();
 CreateContainerResponse container2 = dockerClient.createContainerCmd("busybox")
    .withCmd("true")
    .withName("container2")
+   .withLinks(new Link("container1", "container1Link"))
    .exec();
 
 dockerClient.startContainerCmd(container2.getId())
-   .withLinks(new Link("container1", "container1Link"))
    .exec();
 ```
 ###### Create two containers with mount binded volumes and inherit its volumes in a third container
