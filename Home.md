@@ -147,37 +147,27 @@ dockerClient.startContainerCmd(container3.getId()).exec();
 ###### Handle events 
 
 ```java
-ResultCallback<Event> callback = new ResultCallbackTemplate<Event>() {
+MyCallback callback = new ResultCallbackTemplate<MyCallback, Event>() {
     @Override
     public void onNext(Event event) {
        System.out.println("Event: " + event);
     }
 };
 
-dockerClient.eventsCmd(callback).exec();
-        
-Thread.sleep(10000);
-
-callback.close();
+dockerClient.eventsCmd().exec(callback).awaitCompletion().close();
 ```
 
 ###### Build image from Dockerfile
 ```java
 File baseDir = new File("~/kpelykh/docker/netcat");
 
-InputStream response = dockerClient.buildImageCmd(baseDir).exec();
-
-StringWriter logwriter = new StringWriter();
-
-try {
-    LineIterator itr = IOUtils.lineIterator(response, "UTF-8");
-    while (itr.hasNext()) {
-        String line = itr.next();
-        logwriter.write(line);
-        LOG.info(line);
+MyCallback callback = new ResultCallbackTemplate<MyCallback, BuildResponseItem>() {
+    @Override
+    public void onNext(BuildResponseItem item) {
+       System.out.println("" + item);
     }
-} finally {
-    IOUtils.closeQuietly(response);
-}
+};
+
+dockerClient.buildImageCmd(baseDir).exec(callback).awaitCompletion().close();
 ```
 
