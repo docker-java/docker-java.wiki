@@ -1,9 +1,29 @@
 ## Most examples code snippet are taken from the [test cases](https://github.com/docker-java/docker-java/tree/master/src/test/java/com/github/dockerjava/core/command "test cases")
 
-###### Intialize docker client
+###### Intialize docker client (simple)
 
 ```java
 DockerClient dockerClient = DockerClientBuilder.getInstance("http://localhost:2375").build();
+```
+
+###### Intialize docker client (advanced)
+
+```java
+DockerClientConfig config = DockerClientConfig.createDefaultConfigBuilder()
+  .withUri(dockerRemoteApiUrl)
+  .withUsername(registryUser)
+  .withPassword(registryPass)
+  .withEmail(registryMail)
+  .withServerAddress(registryUrl)
+  .build();
+
+DockerCmdExecFactoryImpl dockerCmdExecFactory = new DockerCmdExecFactoryImpl()
+  .withReadTimeout(1000)
+  .withConnectTimeout(1000);
+
+DockerClient dockerClient = DockerClientBuilder.getInstance(config)
+  .withDockerCmdExecFactory(dockerCmdExecFactory)
+  .build();
 ```
 
 ###### Get Docker info:
@@ -147,10 +167,11 @@ dockerClient.startContainerCmd(container3.getId()).exec();
 ###### Handle events 
 
 ```java
-MyCallback callback = new ResultCallbackTemplate<MyCallback, Event>() {
+EventsResultCallback callback = new EventsResultCallback() {
     @Override
     public void onNext(Event event) {
        System.out.println("Event: " + event);
+       super.onNext(event);
     }
 };
 
@@ -161,13 +182,14 @@ dockerClient.eventsCmd().exec(callback).awaitCompletion().close();
 ```java
 File baseDir = new File("~/kpelykh/docker/netcat");
 
-MyCallback callback = new ResultCallbackTemplate<MyCallback, BuildResponseItem>() {
+BuildImageResultCallback callback = new BuildImageResultCallback() {
     @Override
     public void onNext(BuildResponseItem item) {
        System.out.println("" + item);
+       super.onNext(item);
     }
 };
 
-dockerClient.buildImageCmd(baseDir).exec(callback).awaitCompletion().close();
+dockerClient.buildImageCmd(baseDir).exec(callback).awaitImageId();
 ```
 
