@@ -42,7 +42,7 @@ System.out.println("Search returned" + dockerSearch.toString());
 ###### Create new Docker container, start and stop it:
 
 ```java
-ContainerCreateResponse container = dockerClient.createContainerCmd("busybox")
+CreateContainerResponse container = dockerClient.createContainerCmd("busybox")
    .withCmd("touch", "/test")
    .exec();
 
