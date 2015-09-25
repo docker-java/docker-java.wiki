@@ -10,7 +10,8 @@ DockerClient dockerClient = DockerClientBuilder.getInstance("http://localhost:23
 
 ```java
 DockerClientConfig config = DockerClientConfig.createDefaultConfigBuilder()
-  .withUri(dockerRemoteApiUrl)
+  .withUri("https://docker.somewhere.tld:2376")
+  .withDockerCertPath("/home/user/.docker")
   .withUsername(registryUser)
   .withPassword(registryPass)
   .withEmail(registryMail)
