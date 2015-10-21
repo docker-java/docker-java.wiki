@@ -20,7 +20,9 @@ DockerClientConfig config = DockerClientConfig.createDefaultConfigBuilder()
 
 DockerCmdExecFactoryImpl dockerCmdExecFactory = new DockerCmdExecFactoryImpl()
   .withReadTimeout(1000)
-  .withConnectTimeout(1000);
+  .withConnectTimeout(1000)
+  .withMaxTotalConnections(100)
+  .withMaxPerRouteConnections(10);
 
 DockerClient dockerClient = DockerClientBuilder.getInstance(config)
   .withDockerCmdExecFactory(dockerCmdExecFactory)
