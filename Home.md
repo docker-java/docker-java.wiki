@@ -1,4 +1,4 @@
-## Most examples code snippet are taken from the [test cases](https://github.com/docker-java/docker-java/tree/master/src/test/java/com/github/dockerjava/core/command "test cases")
+## Most example code snippets are taken from the [test cases](https://github.com/docker-java/docker-java/tree/master/src/test/java/com/github/dockerjava/core/command "test cases")
 
 ###### Intialize docker client (simple)
 
