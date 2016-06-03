@@ -3,14 +3,15 @@
 ###### Intialize docker client (simple)
 
 ```java
-DockerClient dockerClient = DockerClientBuilder.getInstance("http://localhost:2375").build();
+DockerClient dockerClient = DockerClientBuilder.getInstance("tcp://localhost:2375").build();
 ```
 
 ###### Intialize docker client (advanced)
 
 ```java
 DockerClientConfig config = DockerClientConfig.createDefaultConfigBuilder()
-  .withUri("https://docker.somewhere.tld:2376")
+  .withUri("tcp://docker.somewhere.tld:2376")
+  .withDockerTlsVerify(true)
   .withDockerCertPath("/home/user/.docker")
   .withUsername(registryUser)
   .withPassword(registryPass)
@@ -18,8 +19,8 @@ DockerClientConfig config = DockerClientConfig.createDefaultConfigBuilder()
   .withServerAddress(registryUrl)
   .build();
 
-// use jaxrs/jersey implementation here (netty impl is also available)
-DockerCmdExecFactoryImpl dockerCmdExecFactory = new DockerCmdExecFactoryImpl()
+// using jaxrs/jersey implementation here (netty impl is also available)
+DockerCmdExecFactory dockerCmdExecFactory = new DockerCmdExecFactoryImpl()
   .withReadTimeout(1000)
   .withConnectTimeout(1000)
   .withMaxTotalConnections(100)
