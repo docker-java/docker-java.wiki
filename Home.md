@@ -10,13 +10,13 @@ DockerClient dockerClient = DockerClientBuilder.getInstance("tcp://localhost:237
 
 ```java
 DockerClientConfig config = DockerClientConfig.createDefaultConfigBuilder()
-  .withUri("tcp://docker.somewhere.tld:2376")
+  .withDockerHost("tcp://docker.somewhere.tld:2376")
   .withDockerTlsVerify(true)
   .withDockerCertPath("/home/user/.docker")
-  .withUsername(registryUser)
-  .withPassword(registryPass)
-  .withEmail(registryMail)
-  .withServerAddress(registryUrl)
+  .withRegistryUsername(registryUser)
+  .withRegistryPassword(registryPass)
+  .withRegistryEmail(registryMail)
+  .withRegistryUrl(registryUrl)
   .build();
 
 // using jaxrs/jersey implementation here (netty impl is also available)
