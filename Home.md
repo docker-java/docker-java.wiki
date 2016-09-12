@@ -20,7 +20,7 @@ DockerClientConfig config = DockerClientConfig.createDefaultConfigBuilder()
   .build();
 
 // using jaxrs/jersey implementation here (netty impl is also available)
-DockerCmdExecFactory dockerCmdExecFactory = new DockerCmdExecFactoryImpl()
+DockerCmdExecFactory dockerCmdExecFactory = new JerseyDockerCmdExecFactoryImpl()
   .withReadTimeout(1000)
   .withConnectTimeout(1000)
   .withMaxTotalConnections(100)
