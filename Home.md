@@ -3,13 +3,13 @@
 ###### Intialize docker client (simple)
 
 ```java
-DockerClient dockerClient = DockerClientBuilder.getInstance("tcp://localhost:2375").build();
+DockerClient dockerClient = DefaultDockerClientConfig.getInstance("tcp://localhost:2375").build();
 ```
 
 ###### Intialize docker client (advanced)
 
 ```java
-DockerClientConfig config = DockerClientConfig.createDefaultConfigBuilder()
+DockerClientConfig config = DefaultDockerClientConfig.createDefaultConfigBuilder()
   .withDockerHost("tcp://docker.somewhere.tld:2376")
   .withDockerTlsVerify(true)
   .withDockerCertPath("/home/user/.docker")
